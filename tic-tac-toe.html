@@ -34,7 +34,17 @@
     </div>
 
     <script type="javascript">
-      
+      const tiles = document.querySelector('#board');
+
+      tiles.addEventListener('click', function (event) {
+        if (event.target.tagName === 'div') {
+          event.target.classList.add('marked');
+          event.target.style.backgroundColor = "red";
+          console.log(event.target.className);
+      }
+  
+	  });
+
     </script>
   </body>
 </html>
