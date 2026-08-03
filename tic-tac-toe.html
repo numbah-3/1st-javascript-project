@@ -5,23 +5,43 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <style>
-      body {
-        background-color: ;
-
-      }
-      div#board {
-        display: flex;
-        width: 300px;
-        flex-wrap: wrap;
-      }
-      div#board div.tile {
-        flex-shrink: 0;
-        background-color: ;
-        width: 100px;
-        height: 100px;
-        box-sizing: border-box;
-        border: 1px dotted black;
-      }
+body {
+  background-color:;
+}
+section#first:has(input:checked) label {
+  display: none;
+}
+section#first:not(:has(input:checked)) section#board {
+  pointer-events: none;
+}
+section#board {
+  display: flex;
+  width: 300px;
+  flex-wrap: wrap;
+  margin: 16px 0px;
+}
+section#board div {
+  flex-shrink: 0;
+  background-color:;
+  width: 100px;
+  height: 100px;
+  box-sizing: border-box;
+  border: 1px dotted black;
+}
+div.markedRed {
+  background-color: red;
+  pointer-events: none;
+}
+div.markedRed:after {
+  content: '';
+}
+div.markedBlue {
+  background-color: blue;
+  pointer-events: none;
+}
+div.markedBlue:after {
+  content: '';
+}
     </style>
 	</head>
   <body>
@@ -29,22 +49,58 @@
     <h1>tic tac toe</h1>
     <p>even if it takes me years</p>
     
-    <div id="board">
-      <div class="tile">blank</div><div class="tile">blank</div><div class="tile">blank</div><div class="tile">blank</div><div class="tile">blank</div><div class="tile">blank</div><div class="tile">blank</div><div class="tile">blank</div><div class="tile">blank</div>
-    </div>
+<h1>tic tac toe</h1>
+<p>even if it takes me years</p>
+<p>you have to choose who goes first first bcos having it choose for you or me or anyone upsets me</p>
+
+<section id="first">
+<label for="red">
+  <input id="red" type="radio" name="first" >
+  red goes first
+</label>
+<label for="blue">
+  <input id="blue" type="radio" name="first" >
+  blue goes first
+</label>
+<section>
+
+<section id="board">
+  <div id=""></div>
+  <div id=""></div>
+  <div id=""></div>
+  <div id=""></div>
+  <div id=""></div>
+  <div id=""></div>
+  <div id=""></div>
+  <div id=""></div>
+  <div id=""></div>
+</section>
 
     <script type="javascript">
-      const tiles = document.querySelector('#board');
+const tiles = document.getElementById('board');
+let turn;
 
-      tiles.addEventListener('click', function (event) {
-        if (event.target.tagName === 'div') {
-          event.target.classList.add('marked');
-          event.target.style.backgroundColor = "red";
-          console.log(event.target.className);
-      }
-  
-	  });
+addEventListener('input', function (event) {
+  turn = event.target.id;
+  console.log(turn);
+});
 
+tiles.addEventListener('click', function (event) {
+  if (event.target.tagName === 'DIV') {
+    console.log(turn);
+    if (turn == 'red') {
+      event.target.classList.add('markedRed');
+      turn = 'blue';
+      console.log(event.target.className);
+      return;
+    } else if (turn == 'blue') {
+      event.target.classList.add('markedBlue');
+      turn = 'red';
+      console.log(event.target.className);
+      return;
+    }
+  }
+});
     </script>
   </body>
 </html>
